@@ -8,7 +8,7 @@ export const siteConfig = {
 
   // Contact — replace with real data before publishing
   whatsapp: "6285284656127", // Replace with real WhatsApp number (format: 62xxx)
-  email: "kreasiq241026@gmail.com", // Replace with real email
+  email: "kreasiq2026@gmail.com",
   instagram: "@kreasiq.id", // Replace with real Instagram handle
   instagramUrl: "https://instagram.com/kreasiq.id",
   tiktok: "@kreasiq",
