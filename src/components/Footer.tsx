@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle, Mail, Tv2, ArrowRight } from 'lucide-react';
+import { MessageCircle, Mail, ArrowRight } from 'lucide-react';
 
 // Inline Instagram icon (not available in all lucide-react versions)
 const InstagramIcon: React.FC<{ size?: number; className?: string }> = ({ size = 16, className }) => (
@@ -7,6 +7,12 @@ const InstagramIcon: React.FC<{ size?: number; className?: string }> = ({ size =
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+  </svg>
+);
+// Inline TikTok icon (lucide-react tidak menyediakan logo brand)
+const TikTokIcon: React.FC<{ size?: number; className?: string }> = ({ size = 16, className }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/>
   </svg>
 );
 import { KreasiqLogo } from './KreasiqLogo';
@@ -78,7 +84,7 @@ export const Footer: React.FC = () => {
                 className="w-9 h-9 bg-white/5 hover:bg-[#FF5A0A] border border-white/10 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200 cursor-pointer"
                 aria-label="TikTok Kreasiq"
               >
-                <Tv2 size={16} />
+                <TikTokIcon size={16} />
               </a>
               <a
                 href={`mailto:${siteConfig.email}`}
@@ -195,13 +201,31 @@ export const Footer: React.FC = () => {
                   </div>
                 </a>
               </li>
+              <li>
+                <a
+                  href={siteConfig.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 group"
+                  aria-label={`TikTok Kreasiq: ${siteConfig.tiktok}`}
+                >
+                  <div className="w-8 h-8 bg-[#FF5A0A]/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#FF5A0A]/20 transition-colors">
+                    <TikTokIcon size={14} className="text-[#FF5A0A]" />
+                  </div>
+                  <div>
+                    <p className="text-gray-400 text-xs mb-0.5">TikTok</p>
+                    <p className="text-white text-sm font-medium group-hover:text-[#FF5A0A] transition-colors">
+                      {siteConfig.tiktok}
+                    </p>
+                  </div>
+                </a>
+              </li>
             </ul>
           </div>
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-white/5">
+      {/* Bottom bar */}      <div className="border-t border-white/5">
         <div className="container-max section-padding py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-gray-500 text-xs text-center sm:text-left">
             © {currentYear} Kreasiq. All rights reserved.
