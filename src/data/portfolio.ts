@@ -15,6 +15,9 @@ import imgWalletKu from "../assets/WalletKu_Mobile.jpg";
 import imgUiuxWalletku from "../assets/UIUX WalletKu.jpg";
 import imgUiuxStore from "../assets/UIUX Store.jpg";
 import imgJurnal from "../assets/Jurnal 01.jpg";
+import imgSkripsi1 from "../assets/Skripsi1.jpg";
+import imgSkripsi2 from "../assets/Skripsi2.jpg";
+import imgSkripsi3 from "../assets/Skripsi3.jpg";
 import imgPptSatu from "../assets/PPT01.png";
 import imgPptDua from "../assets/PPT02.png";
 import imgPptTiga from "../assets/PPT03.png";
@@ -75,15 +78,25 @@ const GRADIENT_GREEN = "linear-gradient(135deg, #052e16 0%, #14532d 50%, #16a34a
 const GRADIENT_PURPLE = "linear-gradient(135deg, #2e1065 0%, #581c87 50%, #a21caf 100%)";
 const GRADIENT_EMERALD = "linear-gradient(135deg, #064E3B 0%, #0d6b50 50%, #059669 100%)";
 
-// Pabrik item untuk kategori Skripsi & Jurnal (gambar sama, konten berbeda per jurusan)
+// Gambar per jurusan untuk kategori Skripsi & Jurnal
+const naskahImg = {
+  ti: { image: imgSkripsi1, thumb: thumb("Skripsi1") },
+  pgsd: { image: imgSkripsi2, thumb: thumb("Skripsi2") },
+  manajemen: { image: imgSkripsi3, thumb: thumb("Skripsi3") },
+  umum: { image: imgJurnal, thumb: thumb("Jurnal 01") },
+};
+type NaskahImg = (typeof naskahImg)[keyof typeof naskahImg];
+
+// Pabrik item untuk kategori Skripsi & Jurnal (gambar & konten berbeda per jurusan)
 const naskahJurnal = (
   id: string,
   jurusan: string,
   topik: string,
+  img: NaskahImg = naskahImg.umum,
 ): PortfolioItem => ({
   id,
-  image: imgJurnal,
-    thumb: thumb("Jurnal 01"),
+  image: img.image,
+  thumb: img.thumb,
   title: `Layout, Formatting & Konten Jurnal ${jurusan}`,
   category: "Skripsi & Jurnal",
   description: `Penulisan, layout, dan formatting artikel jurnal ${jurusan} dengan tabel, grafik, dan sitasi yang rapi.`,
@@ -113,10 +126,11 @@ const naskahSkripsi = (
   id: string,
   jurusan: string,
   topik: string,
+  img: NaskahImg = naskahImg.umum,
 ): PortfolioItem => ({
   id,
-  image: imgJurnal,
-    thumb: thumb("Jurnal 01"),
+  image: img.image,
+  thumb: img.thumb,
   title: `Layout, Formatting & Konten Skripsi ${jurusan}`,
   category: "Skripsi & Jurnal",
   description: `Pendampingan penulisan, layout, dan formatting skripsi ${jurusan} sesuai pedoman penulisan kampus.`,
@@ -583,32 +597,56 @@ export const portfolioItems: PortfolioItem[] = [
     "p8",
     "Teknik Informatika",
     "contoh: data mining, sistem informasi, machine learning, rekayasa perangkat lunak",
+    naskahImg.ti,
   ),
   naskahJurnal(
     "p22",
     "PGSD",
     "contoh: penelitian tindakan kelas, model pembelajaran SD, literasi dan numerasi",
+    naskahImg.pgsd,
   ),
   naskahJurnal(
     "p23",
     "Manajemen",
     "contoh: manajemen keuangan, SDM, pemasaran, dan kewirausahaan",
+    naskahImg.manajemen,
   ),
-  naskahSkripsi(
-    "p24",
-    "Teknik Informatika",
-    "contoh: pengembangan sistem informasi dan implementasi algoritma",
-  ),
-  naskahSkripsi(
-    "p25",
-    "PGSD",
-    "contoh: penelitian tindakan kelas dan pengembangan media pembelajaran SD",
-  ),
-  naskahSkripsi(
-    "p26",
-    "Manajemen",
-    "contoh: pengaruh variabel manajemen dengan analisis kuantitatif",
-  ),
+  {
+    ...naskahSkripsi(
+      "p24",
+      "Teknik Informatika",
+      "contoh: implementasi data mining clustering K-Means pada menu makanan dan minuman Coffee Shop, lengkap dengan evaluasi Davies-Bouldin Index",
+      naskahImg.ti,
+    ),
+    title: "Skripsi Teknik Informatika: Clustering K-Means Menu Coffee Shop",
+    description:
+      "Laporan skripsi implementasi data mining K-Means untuk clustering menu favorit Coffee Shop, lengkap dengan visualisasi cluster dan tabel hasil.",
+    tags: ["Skripsi", "Teknik Informatika", "K-Means", "Data Mining"],
+  },
+  {
+    ...naskahSkripsi(
+      "p25",
+      "PGSD",
+      "contoh: penelitian tindakan kelas peningkatan keterampilan membaca nyaring metode latihan berulang pada pembelajaran Bahasa Indonesia kelas II SD",
+      naskahImg.pgsd,
+    ),
+    title: "Skripsi PGSD: Peningkatan Membaca Nyaring Kelas II SD",
+    description:
+      "Laporan skripsi PTK peningkatan keterampilan membaca nyaring dengan metode latihan berulang, dilengkapi grafik pre-test hingga siklus II.",
+    tags: ["Skripsi", "PGSD", "PTK", "Membaca Nyaring"],
+  },
+  {
+    ...naskahSkripsi(
+      "p26",
+      "Manajemen",
+      "contoh: implementasi strategi branding dalam meningkatkan daya saing perusahaan, dengan analisis kuantitatif brand awareness",
+      naskahImg.manajemen,
+    ),
+    title: "Skripsi Manajemen: Strategi Branding & Daya Saing",
+    description:
+      "Laporan skripsi implementasi strategi branding untuk meningkatkan daya saing perusahaan, lengkap dengan grafik dan tabel analisis kinerja.",
+    tags: ["Skripsi", "Manajemen", "Branding", "Daya Saing"],
+  },
   {
     ...naskahJurnal(
       "p27",
