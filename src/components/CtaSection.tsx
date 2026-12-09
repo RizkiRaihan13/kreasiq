@@ -88,23 +88,41 @@ export const CtaSection: React.FC = () => {
     }
 
     setIsSending(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000); // batas tunggu 20 detik
     try {
-      // Dikirim ke email lewat FormSubmit.co (tanpa backend)
-      const res = await fetch(`https://formsubmit.co/ajax/${siteConfig.email}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `Konsultasi Baru dari ${form.nama} - ${form.layanan}`,
-          _template: 'table',
-          _captcha: 'false',
-          _honey: '', // honeypot anti-spam
-          Nama: form.nama,
-          'Nomor WhatsApp': form.whatsapp,
-          Layanan: form.layanan,
-          'Target Pengerjaan': form.target,
-          'Deskripsi Kebutuhan': form.kebutuhan,
-        }),
-      });
+      const subject = `Konsultasi Baru dari ${form.nama} - ${form.layanan}`;
+      const fields = {
+        Nama: form.nama,
+        'Nomor WhatsApp': form.whatsapp,
+        Layanan: form.layanan,
+        'Target Pengerjaan': form.target,
+        'Deskripsi Kebutuhan': form.kebutuhan,
+      };
+
+      // Web3Forms (cepat, 1-3 detik). Fallback ke FormSubmit bila access key belum diisi.
+      const useWeb3 = Boolean(siteConfig.web3formsKey);
+      const res = await fetch(
+        useWeb3
+          ? 'https://api.web3forms.com/submit'
+          : `https://formsubmit.co/ajax/${siteConfig.email}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify(
+            useWeb3
+              ? {
+                  access_key: siteConfig.web3formsKey,
+                  subject,
+                  from_name: 'Website Kreasiq',
+                  botcheck: '', // honeypot anti-spam
+                  ...fields,
+                }
+              : { _subject: subject, _template: 'table', _captcha: 'false', _honey: '', ...fields }
+          ),
+        }
+      );
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === 'false' || data.success === false) {
         throw new Error(data.message || 'Gagal mengirim');
@@ -118,10 +136,10 @@ export const CtaSection: React.FC = () => {
         'error'
       );
     } finally {
+      clearTimeout(timeout);
       setIsSending(false);
     }
   };
-
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
