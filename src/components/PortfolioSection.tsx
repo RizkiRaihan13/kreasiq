@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Globe,
   Smartphone,
@@ -33,14 +33,32 @@ const iconMap: Record<string, LucideIcon> = {
 
 const INITIAL_COUNT = 6;
 
+// Urutkan item bergiliran per kategori (1 Website, 1 Mobile App, 1 UI/UX, ...)
+// supaya tab "Semua" menampilkan setiap kategori, bukan hanya kategori pertama.
+const interleaveByCategory = (items: PortfolioItem[]): PortfolioItem[] => {
+  const groups = portfolioCategories
+    .filter((c) => c !== 'Semua')
+    .map((c) => items.filter((p) => p.category === c));
+  const maxLen = Math.max(0, ...groups.map((g) => g.length));
+  const result: PortfolioItem[] = [];
+  for (let i = 0; i < maxLen; i++) {
+    for (const g of groups) {
+      if (g[i]) result.push(g[i]);
+    }
+  }
+  return result;
+};
+
 export const PortfolioSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<PortfolioCategory>('Semua');
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
   const [showAll, setShowAll] = useState(false);
 
+  const allInterleaved = useMemo(() => interleaveByCategory(portfolioItems), []);
+
   const filtered =
     activeCategory === 'Semua'
-      ? portfolioItems
+      ? allInterleaved
       : portfolioItems.filter((p) => p.category === activeCategory);
 
   const visibleItems = showAll ? filtered : filtered.slice(0, INITIAL_COUNT);
