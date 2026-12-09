@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageCircle, ArrowRight, CheckCircle, X } from 'lucide-react';
+import { MessageCircle, ArrowRight, CheckCircle, X, Mail, Loader2 } from 'lucide-react';
 import { siteConfig } from '../data/config';
 import { services } from '../data/services';
 
@@ -55,6 +55,7 @@ export const CtaSection: React.FC = () => {
   const [form, setForm] = useState<FormData>(initialForm);
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+  const [isSending, setIsSending] = useState(false);
 
   const showToast = (message: string, type: 'success' | 'error') => {
     setToast({ message, type });
@@ -78,26 +79,47 @@ export const CtaSection: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSending) return;
     if (!validate()) {
       showToast('Mohon lengkapi semua kolom yang diperlukan.', 'error');
       return;
     }
 
-    const message = encodeURIComponent(
-      `Halo Kreasiq! Saya ingin konsultasi.\n\n` +
-        `*Nama:* ${form.nama}\n` +
-        `*WhatsApp:* ${form.whatsapp}\n` +
-        `*Layanan:* ${form.layanan}\n` +
-        `*Kebutuhan:* ${form.kebutuhan}\n` +
-        `*Target Pengerjaan:* ${form.target}`
-    );
-    const waUrl = `https://wa.me/${siteConfig.whatsapp}?text=${message}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-    showToast('Mengarahkan ke WhatsApp... Pastikan browser tidak memblokir popup.', 'success');
-    setForm(initialForm);
-    setErrors({});
+    setIsSending(true);
+    try {
+      // Dikirim ke email lewat FormSubmit.co (tanpa backend)
+      const res = await fetch(`https://formsubmit.co/ajax/${siteConfig.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Konsultasi Baru dari ${form.nama} - ${form.layanan}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: '', // honeypot anti-spam
+          Nama: form.nama,
+          'Nomor WhatsApp': form.whatsapp,
+          Layanan: form.layanan,
+          'Target Pengerjaan': form.target,
+          'Deskripsi Kebutuhan': form.kebutuhan,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Gagal mengirim');
+      }
+      showToast('Terkirim! Kami akan menghubungi kamu lewat WhatsApp secepatnya.', 'success');
+      setForm(initialForm);
+      setErrors({});
+    } catch {
+      showToast(
+        `Gagal mengirim form. Coba lagi atau hubungi kami di ${siteConfig.email}.`,
+        'error'
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleChange = (
@@ -324,15 +346,25 @@ export const CtaSection: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full mt-6 flex items-center justify-center gap-2 bg-[#FF5A0A] hover:bg-[#e04e09] text-white font-semibold py-4 rounded-xl transition-all duration-200 hover:shadow-xl hover:shadow-orange-900/40 hover:-translate-y-0.5 text-sm"
-              aria-label="Kirim form konsultasi ke WhatsApp"
+              disabled={isSending}
+              className="w-full mt-6 flex items-center justify-center gap-2 bg-[#FF5A0A] hover:bg-[#e04e09] disabled:opacity-70 disabled:hover:translate-y-0 text-white font-semibold py-4 rounded-xl transition-all duration-200 hover:shadow-xl hover:shadow-orange-900/40 hover:-translate-y-0.5 text-sm"
+              aria-label="Kirim form konsultasi ke email Kreasiq"
             >
-              <MessageCircle size={18} />
-              Kirim via WhatsApp
-              <ArrowRight size={16} />
+              {isSending ? (
+                <>
+                  <Loader2 size={18} className="animate-spin" />
+                  Mengirim...
+                </>
+              ) : (
+                <>
+                  <Mail size={18} />
+                  Kirim Konsultasi
+                  <ArrowRight size={16} />
+                </>
+              )}
             </button>
             <p className="text-center text-gray-500 text-xs mt-3">
-              Form ini akan membuka WhatsApp dengan pesan yang sudah terisi.
+              Pesan kamu akan dikirim ke email tim Kreasiq, lalu kami hubungi lewat WhatsApp.
             </p>
           </form>
         </div>
