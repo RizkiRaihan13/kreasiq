@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MessageCircle, ArrowRight, CheckCircle, X, Mail, Loader2 } from 'lucide-react';
 import { siteConfig } from '../data/config';
 import { services } from '../data/services';
+import { CustomSelect } from './CustomSelect';
 
 interface FormData {
   nama: string;
@@ -10,6 +11,8 @@ interface FormData {
   kebutuhan: string;
   target: string;
 }
+
+const targetOptions = ['Kurang dari 1 minggu', '1–2 minggu', '2–4 minggu', '1–2 bulan', 'Lebih dari 2 bulan', 'Fleksibel'];
 
 const initialForm: FormData = {
   nama: '',
@@ -151,6 +154,13 @@ export const CtaSection: React.FC = () => {
     }
   };
 
+  const handleSelect = (name: 'layanan' | 'target', value: string) => {
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  };
+
   const waDirectUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
     'Halo Kreasiq! Saya ingin konsultasi gratis mengenai layanan yang tersedia.'
   )}`;
@@ -275,26 +285,15 @@ export const CtaSection: React.FC = () => {
                 <label htmlFor="layanan" className="block text-sm font-semibold text-gray-300 mb-1.5">
                   Pilih Layanan <span className="text-[#FF5A0A]">*</span>
                 </label>
-                <select
+                <CustomSelect
                   id="layanan"
-                  name="layanan"
                   value={form.layanan}
-                  onChange={handleChange}
-                  className={`w-full bg-[#1f2937] border rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#FF5A0A] transition-colors ${
-                    errors.layanan ? 'border-red-500' : 'border-white/10 hover:border-white/20'
-                  }`}
-                  aria-required="true"
-                  aria-describedby={errors.layanan ? 'layanan-error' : undefined}
-                >
-                  <option value="" disabled className="text-gray-500 bg-[#1f2937]">
-                    Pilih layanan...
-                  </option>
-                  {services.map((s) => (
-                    <option key={s.id} value={s.title} className="bg-[#1f2937]">
-                      {s.title}
-                    </option>
-                  ))}
-                </select>
+                  options={services.map((s) => s.title)}
+                  placeholder="Pilih layanan..."
+                  onChange={(v) => handleSelect('layanan', v)}
+                  hasError={Boolean(errors.layanan)}
+                  describedBy={errors.layanan ? 'layanan-error' : undefined}
+                />
                 {errors.layanan && (
                   <p id="layanan-error" className="mt-1 text-red-400 text-xs" role="alert">
                     {errors.layanan}
@@ -307,35 +306,21 @@ export const CtaSection: React.FC = () => {
                 <label htmlFor="target" className="block text-sm font-semibold text-gray-300 mb-1.5">
                   Target Pengerjaan <span className="text-[#FF5A0A]">*</span>
                 </label>
-                <select
+                <CustomSelect
                   id="target"
-                  name="target"
                   value={form.target}
-                  onChange={handleChange}
-                  className={`w-full bg-[#1f2937] border rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#FF5A0A] transition-colors ${
-                    errors.target ? 'border-red-500' : 'border-white/10 hover:border-white/20'
-                  }`}
-                  aria-required="true"
-                  aria-describedby={errors.target ? 'target-error' : undefined}
-                >
-                  <option value="" disabled className="text-gray-500 bg-[#1f2937]">
-                    Pilih estimasi waktu...
-                  </option>
-                  {['Kurang dari 1 minggu', '1–2 minggu', '2–4 minggu', '1–2 bulan', 'Lebih dari 2 bulan', 'Fleksibel'].map(
-                    (t) => (
-                      <option key={t} value={t} className="bg-[#1f2937]">
-                        {t}
-                      </option>
-                    )
-                  )}
-                </select>
+                  options={targetOptions}
+                  placeholder="Pilih estimasi waktu..."
+                  onChange={(v) => handleSelect('target', v)}
+                  hasError={Boolean(errors.target)}
+                  describedBy={errors.target ? 'target-error' : undefined}
+                />
                 {errors.target && (
                   <p id="target-error" className="mt-1 text-red-400 text-xs" role="alert">
                     {errors.target}
                   </p>
                 )}
               </div>
-
               {/* Kebutuhan */}
               <div className="sm:col-span-2">
                 <label htmlFor="kebutuhan" className="block text-sm font-semibold text-gray-300 mb-1.5">

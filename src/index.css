@@ -185,3 +185,18 @@ button:disabled,
 .animate-card-reveal {
   animation: cardReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* Dropdown kustom (form konsultasi) */
+@keyframes selectIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.select-panel {
+  animation: selectIn 0.15s ease-out;
+  transform-origin: top;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 90, 10, 0.5) transparent;
+}
+.select-panel::-webkit-scrollbar { width: 6px; }
+.select-panel::-webkit-scrollbar-thumb { background: rgba(255, 90, 10, 0.5); border-radius: 9999px; }
+.select-panel::-webkit-scrollbar-track { background: transparent; }
