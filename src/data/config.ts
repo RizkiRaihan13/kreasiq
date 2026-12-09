@@ -9,8 +9,6 @@ export const siteConfig = {
   // Contact — replace with real data before publishing
   whatsapp: "6285284656127", // Replace with real WhatsApp number (format: 62xxx)
   email: "kreasiq2026@gmail.com",
-  // Access key Web3Forms (https://web3forms.com) untuk form konsultasi. Aman dipublikasikan.
-  web3formsKey: "",
   instagram: "@kreasiq.id", // Replace with real Instagram handle
   instagramUrl: "https://www.instagram.com/kreasiq.id?dmpr=MTltcjRib3R6azBwNQ==",
   tiktok: "@kreasiq.id3",
