@@ -73,7 +73,7 @@ export const CaraOrderSection: React.FC = () => {
             }}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch relative z-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-6 sm:gap-6 items-stretch relative z-10">
             {steps.map((step, idx) => {
               const Icon = step.icon;
               return (
@@ -82,17 +82,17 @@ export const CaraOrderSection: React.FC = () => {
                   className="group flex flex-col items-center text-center h-full"
                 >
                   {/* Icon Circle with attached Step Number Badge */}
-                  <div className="relative mb-6 inline-flex items-center justify-center">
+                  <div className="relative mb-3.5 sm:mb-6 inline-flex items-center justify-center">
                     <div
-                      className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md transition-all duration-300 group-hover:scale-110 group-hover:shadow-xl"
+                      className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-md transition-all duration-300 group-hover:scale-110 group-hover:shadow-xl"
                       style={{ backgroundColor: step.color }}
                     >
-                      <Icon size={26} className="text-white" />
+                      <Icon className="w-5 h-5 sm:w-[26px] sm:h-[26px] text-white" />
                     </div>
 
                     {/* Step Number Badge anchored directly to top-right of the icon */}
                     <span
-                      className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-white border-2 font-extrabold text-xs flex items-center justify-center shadow-md select-none group-hover:scale-105 transition-transform"
+                      className="absolute -top-1.5 -right-1.5 sm:-top-2 sm:-right-2 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white border-2 font-extrabold text-[11px] sm:text-xs flex items-center justify-center shadow-md select-none group-hover:scale-105 transition-transform"
                       style={{
                         borderColor: step.color,
                         color: step.color,
@@ -103,10 +103,10 @@ export const CaraOrderSection: React.FC = () => {
                   </div>
 
                   {/* Card Content — Uniform Height across all columns */}
-                  <div className="w-full flex-1 flex flex-col justify-start bg-white rounded-2xl p-6 shadow-sm border border-gray-100/90 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                    <div className="mb-2">
+                  <div className="w-full flex-1 flex flex-col justify-start bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-100/90 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div className="mb-1.5 sm:mb-2">
                       <span
-                        className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase"
+                        className="inline-block px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase"
                         style={{
                           backgroundColor: step.color === '#FF5A0A' ? '#FFF3EB' : '#E6F4EA',
                           color: step.color,
@@ -116,21 +116,14 @@ export const CaraOrderSection: React.FC = () => {
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-[#111318] text-lg mb-2 group-hover:text-[#FF5A0A] transition-colors">
+                    <h3 className="font-bold text-[#111318] text-sm sm:text-lg mb-1.5 sm:mb-2 group-hover:text-[#FF5A0A] transition-colors">
                       {step.title}
                     </h3>
 
-                    <p className="text-[#686B73] text-sm leading-relaxed flex-1">
+                    <p className="text-[#686B73] text-xs sm:text-sm leading-relaxed flex-1">
                       {step.description}
                     </p>
                   </div>
-
-                  {/* Mobile downward indicator between steps */}
-                  {idx < steps.length - 1 && (
-                    <div className="lg:hidden flex items-center justify-center my-3 text-[#FF5A0A]/50">
-                      <ArrowRight size={18} className="rotate-90" />
-                    </div>
-                  )}
                 </div>
               );
             })}

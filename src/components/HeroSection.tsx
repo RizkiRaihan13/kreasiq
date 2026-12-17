@@ -13,6 +13,7 @@ import {
   Layout,
 } from 'lucide-react';
 import { siteConfig } from '../data/config';
+import { Mascot } from './Mascot';
 
 const floatingCards = [
   { icon: Globe, label: 'Website & Mobile', sub: 'Solusi digital modern', color: '#FF5A0A', top: '8%', right: '-5%' },
@@ -201,7 +202,7 @@ export const HeroSection: React.FC = () => {
             {/* Desktop Mockups (>= lg) */}
             <div className="relative hidden lg:block h-[540px]">
               {/* Laptop mock */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[420px] float-anim">
+              <div className="absolute top-[120px] left-1/2 -translate-x-1/2 w-[420px] float-anim">
                 {/* Screen */}
                 <MockScreen className="w-full h-[260px]" />
                 {/* Laptop base */}
@@ -214,30 +215,21 @@ export const HeroSection: React.FC = () => {
                 <MobileScreen className="w-full" />
               </div>
 
-              {/* Tablet mock */}
-              <div className="absolute bottom-0 left-0 w-[180px] float-anim" style={{ animationDelay: '0.75s' }}>
-                <div className="bg-[#111318] rounded-2xl overflow-hidden shadow-2xl border-2 border-[#1f2937]">
-                  <div className="h-3 bg-[#1f2937] flex items-center justify-end px-2">
-                    <div className="w-2 h-2 bg-[#FF5A0A] rounded-full" />
-                  </div>
-                  <div className="p-3 space-y-2">
-                    <div className="h-2 bg-gray-700 rounded w-full" />
-                    <div className="h-2 bg-gray-700 rounded w-4/5" />
-                    <div className="grid grid-cols-2 gap-1.5 mt-2">
-                      {[1, 2, 3, 4].map((i) => (
-                        <div
-                          key={i}
-                          className="h-10 rounded-lg"
-                          style={{
-                            background: i % 2 === 0 ? '#FF5A0A22' : '#1f2937',
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
+              {/* Maskot Kreasiq ("Kiq") — interaktif */}
+              <div className="absolute bottom-0 -left-2 w-[215px] z-20">
+                <Mascot
+                  pose="wave"
+                  className="w-full"
+                  bubblePosition="top-right"
+                  showBubbleDefault
+                  messages={[
+                    'Hai! Aku Kiq 👋 Ada ide apa hari ini?',
+                    'Web, desain, atau skripsi? Beres! ✨',
+                    'Klik aku lagi dong, hehe 😸',
+                    'Konsultasi gratis kok, yuk ngobrol! 💬',
+                  ]}
+                />
               </div>
-
               {/* Floating info cards */}
               {floatingCards.map((card) => {
                 const Icon = card.icon;
@@ -308,6 +300,20 @@ export const HeroSection: React.FC = () => {
                   <MockScreen className="w-full h-[170px] sm:h-[195px]" />
                   <div className="h-2.5 bg-gradient-to-b from-[#1f2937] to-[#111318] rounded-b-lg mx-3 shadow-xl" />
                   <div className="h-1 bg-[#0d1117] rounded-b-xl mx-0 shadow-lg" />
+                </div>
+
+                {/* Maskot Kreasiq (mobile) */}
+                <div className="absolute -bottom-4 -left-3 sm:left-0 z-30 w-[104px] sm:w-[122px]">
+                  <Mascot
+                    pose="wave"
+                    className="w-full"
+                    bubblePosition="top-right"
+                    messages={[
+                      'Hai! Aku Kiq 👋',
+                      'Yuk konsultasi gratis! ✨',
+                      'Siap bantu project kamu 😸',
+                    ]}
+                  />
                 </div>
 
                 {/* Overlapping Mobile Phone Mockup */}

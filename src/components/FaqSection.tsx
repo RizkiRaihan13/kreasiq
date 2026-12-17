@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import { faqItems } from '../data/faq';
+import { siteConfig } from '../data/config';
+import { Mascot } from './Mascot';
 
 export const FaqSection: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -26,11 +28,32 @@ export const FaqSection: React.FC = () => {
             <p className="text-[#686B73] text-base leading-relaxed">
               Tidak menemukan jawaban yang kamu cari? Hubungi kami langsung melalui WhatsApp.
             </p>
-            <div className="mt-6 p-4 bg-[#F8F5EF] rounded-xl border border-orange-100">
+            <div className="relative mt-32 p-4 bg-[#F8F5EF] rounded-xl border border-orange-100">
+              <div className="absolute right-2 bottom-full -mb-2 w-[114px]">
+                <Mascot
+                  pose={openId ? 'idea' : 'think'}
+                  className="w-full"
+                  bubblePosition="left"
+                  showBubbleDefault
+                  messages={
+                    openId
+                      ? [
+                          'Semoga terjawab ya! ✨',
+                          'Masih penasaran? Chat WA di bawah 👇',
+                          'Kiq siap bantu kapan aja 😸',
+                        ]
+                      : [
+                          'Ada yang bikin bingung? 🤔',
+                          'Coba buka pertanyaannya di samping!',
+                          'Atau langsung tanya via WA 👇',
+                        ]
+                  }
+                />
+              </div>
               <p className="text-[#111318] text-sm font-semibold mb-1">Ada pertanyaan lain?</p>
               <p className="text-[#686B73] text-xs mb-3">Kami siap membantu kamu.</p>
               <a
-                href={`https://wa.me/6285xxxxxxxxx?text=${encodeURIComponent('Halo Kreasiq, saya ada pertanyaan.')}`}
+                href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Halo Kreasiq, saya ada pertanyaan.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block text-xs font-semibold text-[#FF5A0A] hover:text-[#e04e09] cursor-pointer"

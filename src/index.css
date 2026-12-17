@@ -200,3 +200,158 @@ button:disabled,
 .select-panel::-webkit-scrollbar { width: 6px; }
 .select-panel::-webkit-scrollbar-thumb { background: rgba(255, 90, 10, 0.5); border-radius: 9999px; }
 .select-panel::-webkit-scrollbar-track { background: transparent; }
+
+/* Maskot Kreasiq ("Kiq") — animasi per bagian tubuh agar terasa hidup */
+.mascot-tail,
+.mascot-breathe,
+.mascot-arm-left,
+.mascot-arm-wave,
+.mascot-arm-think,
+.mascot-head-base,
+.mascot-head-tilt,
+.mascot-ear-left,
+.mascot-ear-right,
+.mascot-jump-wrap,
+.mascot-shadow,
+.mascot-float-icon,
+.mascot-sparkles {
+  transform-box: view-box;
+}
+
+.mascot-tail { transform-origin: 94px 218px; }
+.mascot-breathe { transform-origin: 124px 220px; }
+.mascot-arm-left { transform-origin: 90px 166px; }
+.mascot-arm-wave { transform-origin: 158px 162px; }
+.mascot-arm-think { transform-origin: 156px 168px; }
+.mascot-head-base { transform-origin: 124px 146px; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.mascot-head-tilt { transform-origin: 124px 115px; }
+.mascot-ear-left { transform-origin: 90px 62px; }
+.mascot-ear-right { transform-origin: 158px 62px; }
+.mascot-jump-wrap { transform-origin: 124px 260px; }
+.mascot-shadow { transform-origin: 124px 265px; }
+.mascot-float-icon { transform-origin: 212px 46px; }
+.mascot-eyelid { transform: translateY(-38px); }
+
+.mascot-head-think {
+  transform: rotate(-5.5deg);
+}
+
+@keyframes mascotBreathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2.2px) scaleY(1.015); }
+}
+
+@keyframes mascotTailWag {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(9deg); }
+}
+
+@keyframes mascotWavePaw {
+  0%, 100% { transform: rotate(-7deg); }
+  25% { transform: rotate(13deg); }
+  50% { transform: rotate(-4deg); }
+  75% { transform: rotate(11deg); }
+}
+
+@keyframes mascotArmRelax {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+@keyframes mascotBlink {
+  0%, 44%, 49%, 93%, 100% { transform: translateY(-38px); }
+  46.5%, 96% { transform: translateY(0); }
+}
+
+@keyframes mascotEarTwitch {
+  0%, 84%, 92%, 100% { transform: rotate(0deg); }
+  87% { transform: rotate(-7deg); }
+  90% { transform: rotate(2deg); }
+}
+
+@keyframes mascotFloatIcon {
+  0%, 100% { transform: translate(212px, 46px) translateY(0) rotate(-3deg); }
+  50% { transform: translate(212px, 46px) translateY(-6px) rotate(4deg); }
+}
+
+@keyframes mascotJump {
+  0% { transform: translateY(0) scale(1, 1); }
+  16% { transform: translateY(4px) scale(1.05, 0.94); }
+  44% { transform: translateY(-18px) scale(0.97, 1.04); }
+  70% { transform: translateY(2px) scale(1.03, 0.96); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes mascotShadowJump {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  44% { transform: scale(0.76); opacity: 0.55; }
+}
+
+@keyframes mascotSparkleBurst {
+  0% { opacity: 0; transform: scale(0.5) translateY(6px); }
+  30% { opacity: 1; transform: scale(1.1) translateY(-3px); }
+  100% { opacity: 0; transform: scale(0.95) translateY(-14px); }
+}
+
+.mascot-animated .mascot-breathe {
+  animation: mascotBreathe 3.2s ease-in-out infinite;
+}
+.mascot-animated .mascot-tail {
+  animation: mascotTailWag 2.6s ease-in-out infinite;
+}
+.mascot-animated .mascot-arm-wave {
+  animation: mascotWavePaw 2.2s ease-in-out infinite;
+}
+.mascot-animated .mascot-arm-left {
+  animation: mascotArmRelax 3.2s ease-in-out infinite;
+}
+.mascot-animated .mascot-eyelid {
+  animation: mascotBlink 5.4s ease-in-out infinite;
+}
+.mascot-animated .mascot-ear-right {
+  animation: mascotEarTwitch 6.5s ease-in-out infinite;
+}
+.mascot-animated .mascot-float-icon {
+  animation: mascotFloatIcon 2.8s ease-in-out infinite;
+}
+
+/* Reaksi hover: ekor & lambaian lebih semangat */
+.mascot-animated.mascot-hovered .mascot-tail {
+  animation-duration: 0.95s;
+}
+.mascot-animated.mascot-hovered .mascot-arm-wave {
+  animation-duration: 0.85s;
+}
+
+/* Reaksi klik: melompat senang + sparkle */
+.mascot-excited .mascot-jump-wrap {
+  animation: mascotJump 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mascot-excited .mascot-shadow {
+  animation: mascotShadowJump 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mascot-excited .mascot-tail {
+  animation-duration: 0.55s;
+}
+.mascot-sparkles {
+  transform-origin: 124px 60px;
+  animation: mascotSparkleBurst 1.05s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-animated .mascot-breathe,
+  .mascot-animated .mascot-tail,
+  .mascot-animated .mascot-arm-wave,
+  .mascot-animated .mascot-arm-left,
+  .mascot-animated .mascot-eyelid,
+  .mascot-animated .mascot-ear-right,
+  .mascot-animated .mascot-float-icon,
+  .mascot-excited .mascot-jump-wrap,
+  .mascot-excited .mascot-shadow,
+  .mascot-sparkles {
+    animation: none;
+  }
+  .mascot-eyelid {
+    display: none;
+  }
+}
